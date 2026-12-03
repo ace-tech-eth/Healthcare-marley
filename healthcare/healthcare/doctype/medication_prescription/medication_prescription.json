@@ -58,8 +58,8 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Patient",
-   "options": "Patient",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.prescription_type == 'Internal'",
+   "options": "Patient"
   },
   {
    "fetch_from": "patient.patient_name",
@@ -69,13 +69,15 @@
    "in_global_search": 1,
    "in_list_view": 1,
    "label": "Patient Name",
-   "read_only": 1
+   "mandatory_depends_on": "eval:doc.prescription_type == 'External'",
+   "read_only_depends_on": "eval:doc.prescription_type == 'Internal'"
   },
   {
    "fieldname": "mobile",
    "fieldtype": "Data",
    "in_global_search": 1,
-   "label": "Mobile"
+   "label": "Mobile",
+   "mandatory_depends_on": "eval:doc.prescription_type == 'External'"
   },
   {
    "fieldname": "column_break_patient",
