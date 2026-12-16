@@ -20,5 +20,9 @@ class MedicationPrescription(Document):
 				frappe.throw("Patient name is required for external prescriptions.")
 			if not self.mobile:
 				frappe.throw("Mobile is required for external prescriptions.")
+			if not self.get("external_drug_prescription") and not self.get("drug_prescription"):
+				frappe.throw("At least one external medication is required.")
 		elif not self.patient:
 			frappe.throw("Patient is required for internal prescriptions.")
+		elif not self.get("drug_prescription"):
+			frappe.throw("At least one medication is required for internal prescriptions.")
