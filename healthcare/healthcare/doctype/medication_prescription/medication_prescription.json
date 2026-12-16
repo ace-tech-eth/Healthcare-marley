@@ -25,8 +25,10 @@
   "column_break_prescription",
   "practitioner",
   "encounter",
+  "inpatient_record",
   "drug_section",
   "drug_prescription",
+  "external_drug_prescription",
   "notes_section",
   "remarks",
   "signature_section",
@@ -58,8 +60,8 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Patient",
-   "options": "Patient",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.prescription_type == 'Internal'",
+   "options": "Patient"
   },
   {
    "fetch_from": "patient.patient_name",
@@ -69,13 +71,15 @@
    "in_global_search": 1,
    "in_list_view": 1,
    "label": "Patient Name",
-   "read_only": 1
+   "mandatory_depends_on": "eval:doc.prescription_type == 'External'",
+   "read_only_depends_on": "eval:doc.prescription_type == 'Internal'"
   },
   {
    "fieldname": "mobile",
    "fieldtype": "Data",
    "in_global_search": 1,
-   "label": "Mobile"
+   "label": "Mobile",
+   "mandatory_depends_on": "eval:doc.prescription_type == 'External'"
   },
   {
    "fieldname": "column_break_patient",
@@ -152,6 +156,13 @@
    "options": "Patient Encounter"
   },
   {
+   "fieldname": "inpatient_record",
+   "fieldtype": "Link",
+   "label": "Inpatient Record",
+   "options": "Inpatient Record",
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "drug_section",
    "fieldtype": "Section Break",
    "label": "Medications"
@@ -160,8 +171,15 @@
    "fieldname": "drug_prescription",
    "fieldtype": "Table",
    "label": "Drug Prescription",
-   "options": "Drug Prescription",
-   "reqd": 1
+   "depends_on": "eval:doc.prescription_type != 'External'",
+   "options": "Drug Prescription"
+  },
+  {
+   "fieldname": "external_drug_prescription",
+   "fieldtype": "Table",
+   "label": "External Medication",
+   "depends_on": "eval:doc.prescription_type == 'External'",
+   "options": "External Prescription Item"
   },
   {
    "fieldname": "notes_section",
