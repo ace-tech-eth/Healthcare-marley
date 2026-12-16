@@ -25,6 +25,7 @@
   "column_break_prescription",
   "practitioner",
   "encounter",
+  "inpatient_record",
   "drug_section",
   "drug_prescription",
   "external_drug_prescription",
@@ -153,6 +154,13 @@
    "in_standard_filter": 1,
    "label": "Encounter",
    "options": "Patient Encounter"
+  },
+  {
+   "fieldname": "inpatient_record",
+   "fieldtype": "Link",
+   "label": "Inpatient Record",
+   "options": "Inpatient Record",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "drug_section",
